@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexTrade — Master the Stock Market | Premium Trading Platform</title>
+  <meta name="description"
+    content="NexTrade is a powerful, modern stock market trading platform with real-time data, smart analytics, and fast trading capabilities." />
+
+  <!-- Google Fonts: Outfit + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================
+       NAVIGATION BAR
+  ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Nex<span class="logo-highlight">Trade</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#market">Market</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#charts">Charts</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#chatbot">AI Chat</a></li>
+        <li><a href="#cta" class="nav-btn">Start Trading</a></li>
+      </ul>
+      <!-- Mobile Hamburger -->
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       SECTION 1: HERO
+  ============================================ -->
+  <section class="hero" id="hero">
+    <!-- Animated particle & grid canvas background -->
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+    <!-- Floating stock tickers -->
+    <div class="hero-ticker-strip">
+      <div class="ticker-scroll">
+        <span class="ticker-item up">AAPL <em>+2.34%</em></span>
+        <span class="ticker-item down">TSLA <em>-1.12%</em></span>
+        <span class="ticker-item up">NVDA <em>+5.67%</em></span>
+        <span class="ticker-item up">MSFT <em>+1.89%</em></span>
+        <span class="ticker-item down">AMZN <em>-0.45%</em></span>
+        <span class="ticker-item up">GOOG <em>+3.21%</em></span>
+        <span class="ticker-item down">META <em>-2.10%</em></span>
+        <span class="ticker-item up">AMD <em>+4.56%</em></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item up">AAPL <em>+2.34%</em></span>
+        <span class="ticker-item down">TSLA <em>-1.12%</em></span>
+        <span class="ticker-item up">NVDA <em>+5.67%</em></span>
+        <span class="ticker-item up">MSFT <em>+1.89%</em></span>
+        <span class="ticker-item down">AMZN <em>-0.45%</em></span>
+        <span class="ticker-item up">GOOG <em>+3.21%</em></span>
+        <span class="ticker-item down">META <em>-2.10%</em></span>
+        <span class="ticker-item up">AMD <em>+4.56%</em></span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag animate-on-scroll">⚡ THE FUTURE OF TRADING IS HERE</p>
+      <h1 class="hero-title animate-on-scroll">
+        Master the<br /><span class="hero-gradient-text">Stock Market</span>
+      </h1>
+      <p class="hero-desc animate-on-scroll">
+        Dominate the markets with real-time analytics, lightning-fast execution, and AI-powered insights. Your edge
+        starts now.
+      </p>
+      <div class="hero-buttons animate-on-scroll">
+        <a href="#cta" class="btn btn-primary" id="btnStartTrading">
+          <span>Start Trading</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#market" class="btn btn-secondary" id="btnExploreMarket">
+          <span>Explore Market</span>
+        </a>
+      </div>
+      <!-- Live stats row -->
+      <div class="hero-stats animate-on-scroll">
+        <div class="stat-item">
+          <span class="stat-number" data-count="2400000">$0</span>
+          <span class="stat-label">Daily Volume</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="150">0</span>
+          <span class="stat-label">Markets</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="99">0%</span>
+          <span class="stat-label">Uptime</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating decorative candlestick chart SVG -->
+    <div class="hero-float-chart float-element">
+      <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Candlestick bars -->
+        <rect x="15" y="50" width="8" height="40" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="19" y1="30" x2="19" y2="95" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+        <rect x="35" y="35" width="8" height="55" rx="2" fill="#ff4757" opacity="0.8" />
+        <line x1="39" y1="20" x2="39" y2="100" stroke="#ff4757" stroke-width="2" opacity="0.5" />
+        <rect x="55" y="25" width="8" height="45" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="59" y1="10" x2="59" y2="80" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+        <rect x="75" y="40" width="8" height="35" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="79" y1="25" x2="79" y2="85" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+        <rect x="95" y="55" width="8" height="30" rx="2" fill="#ff4757" opacity="0.8" />
+        <line x1="99" y1="40" x2="99" y2="95" stroke="#ff4757" stroke-width="2" opacity="0.5" />
+        <rect x="115" y="20" width="8" height="60" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="119" y1="5" x2="119" y2="90" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+        <rect x="135" y="30" width="8" height="50" rx="2" fill="#ff4757" opacity="0.8" />
+        <line x1="139" y1="15" x2="139" y2="90" stroke="#ff4757" stroke-width="2" opacity="0.5" />
+        <rect x="155" y="15" width="8" height="55" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="159" y1="5" x2="159" y2="80" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+        <rect x="175" y="25" width="8" height="45" rx="2" fill="#00ffa3" opacity="0.8" />
+        <line x1="179" y1="10" x2="179" y2="80" stroke="#00ffa3" stroke-width="2" opacity="0.5" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 2: MARKET OVERVIEW
+  ============================================ -->
+  <section class="section market-section" id="market">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <p class="section-tag">📊 LIVE MARKET</p>
+        <h2 class="section-title">Market <span class="gradient-text">Overview</span></h2>
+        <p class="section-desc">Track the biggest movers in real-time. Stay ahead of the curve.</p>
+      </div>
+
+      <div class="market-grid">
+        <!-- Stock Card 1 -->
+        <div class="stock-card animate-on-scroll" data-delay="0">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #007aff, #00c6ff);">A</div>
+            <div>
+              <h3 class="stock-name">Apple Inc.</h3>
+              <span class="stock-ticker">AAPL</span>
+            </div>
+          </div>
+          <div class="stock-price">$189.84</div>
+          <div class="stock-change up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4l-8 8h5v8h6v-8h5z" />
+            </svg>
+            +2.34%
+          </div>
+          <div class="stock-sparkline" data-trend="up"></div>
+        </div>
+        <!-- Stock Card 2 -->
+        <div class="stock-card animate-on-scroll" data-delay="100">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #e31937, #ff6b6b);">T</div>
+            <div>
+              <h3 class="stock-name">Tesla Inc.</h3>
+              <span class="stock-ticker">TSLA</span>
+            </div>
+          </div>
+          <div class="stock-price">$248.42</div>
+          <div class="stock-change down">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 20l8-8h-5V4H9v8H4z" />
+            </svg>
+            -1.12%
+          </div>
+          <div class="stock-sparkline" data-trend="down"></div>
+        </div>
+        <!-- Stock Card 3 -->
+        <div class="stock-card animate-on-scroll" data-delay="200">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #76b900, #a8e063);">N</div>
+            <div>
+              <h3 class="stock-name">NVIDIA Corp.</h3>
+              <span class="stock-ticker">NVDA</span>
+            </div>
+          </div>
+          <div class="stock-price">$875.28</div>
+          <div class="stock-change up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4l-8 8h5v8h6v-8h5z" />
+            </svg>
+            +5.67%
+          </div>
+          <div class="stock-sparkline" data-trend="up"></div>
+        </div>
+        <!-- Stock Card 4 -->
+        <div class="stock-card animate-on-scroll" data-delay="300">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #00a4ef, #0078d4);">M</div>
+            <div>
+              <h3 class="stock-name">Microsoft</h3>
+              <span class="stock-ticker">MSFT</span>
+            </div>
+          </div>
+          <div class="stock-price">$415.56</div>
+          <div class="stock-change up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4l-8 8h5v8h6v-8h5z" />
+            </svg>
+            +1.89%
+          </div>
+          <div class="stock-sparkline" data-trend="up"></div>
+        </div>
+        <!-- Stock Card 5 -->
+        <div class="stock-card animate-on-scroll" data-delay="400">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #ff9900, #ffcc00);">A</div>
+            <div>
+              <h3 class="stock-name">Amazon</h3>
+              <span class="stock-ticker">AMZN</span>
+            </div>
+          </div>
+          <div class="stock-price">$178.25</div>
+          <div class="stock-change down">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 20l8-8h-5V4H9v8H4z" />
+            </svg>
+            -0.45%
+          </div>
+          <div class="stock-sparkline" data-trend="down"></div>
+        </div>
+        <!-- Stock Card 6 -->
+        <div class="stock-card animate-on-scroll" data-delay="500">
+          <div class="stock-card-header">
+            <div class="stock-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">G</div>
+            <div>
+              <h3 class="stock-name">Alphabet</h3>
+              <span class="stock-ticker">GOOG</span>
+            </div>
+          </div>
+          <div class="stock-price">$141.80</div>
+          <div class="stock-change up">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4l-8 8h5v8h6v-8h5z" />
+            </svg>
+            +3.21%
+          </div>
+          <div class="stock-sparkline" data-trend="up"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 3: TRENDING STOCKS
+  ============================================ -->
+  <section class="section trending-section" id="trending">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <p class="section-tag">🔥 HOT RIGHT NOW</p>
+        <h2 class="section-title">Trending <span class="gradient-text">Stocks</span></h2>
+        <p class="section-desc">The most actively traded stocks today. Ride the momentum.</p>
+      </div>
+
+      <div class="trending-grid">
+        <!-- Trending Card 1 -->
+        <div class="trending-card animate-on-scroll" data-delay="0">
+          <div class="trending-rank">#1</div>
+          <div class="trending-info">
+            <div class="trending-icon" style="background: linear-gradient(135deg, #76b900, #a8e063);">
+              <span>NV</span>
+            </div>
+            <div>
+              <h3>NVIDIA</h3>
+              <span class="trending-ticker">NVDA</span>
+            </div>
+          </div>
+          <div class="trending-price">$875.28</div>
+          <div class="trending-change up">+5.67%</div>
+          <div class="trending-volume">Vol: 48.2M</div>
+          <div class="trending-bar">
+            <div class="trending-bar-fill" style="width: 92%;"></div>
+          </div>
+        </div>
+        <!-- Trending Card 2 -->
+        <div class="trending-card animate-on-scroll" data-delay="100">
+          <div class="trending-rank">#2</div>
+          <div class="trending-info">
+            <div class="trending-icon" style="background: linear-gradient(135deg, #ff4757, #ff6b81);">
+              <span>AM</span>
+            </div>
+            <div>
+              <h3>AMD</h3>
+              <span class="trending-ticker">AMD</span>
+            </div>
+          </div>
+          <div class="trending-price">$164.92</div>
+          <div class="trending-change up">+4.56%</div>
+          <div class="trending-volume">Vol: 35.1M</div>
+          <div class="trending-bar">
+            <div class="trending-bar-fill" style="width: 85%;"></div>
+          </div>
+        </div>
+        <!-- Trending Card 3 -->
+        <div class="trending-card animate-on-scroll" data-delay="200">
+          <div class="trending-rank">#3</div>
+          <div class="trending-info">
+            <div class="trending-icon" style="background: linear-gradient(135deg, #4285f4, #34a853);">
+              <span>GO</span>
+            </div>
+            <div>
+              <h3>Alphabet</h3>
+              <span class="trending-ticker">GOOG</span>
+            </div>
+          </div>
+          <div class="trending-price">$141.80</div>
+          <div class="trending-change up">+3.21%</div>
+          <div class="trending-volume">Vol: 28.7M</div>
+          <div class="trending-bar">
+            <div class="trending-bar-fill" style="width: 78%;"></div>
+          </div>
+        </div>
+        <!-- Trending Card 4 -->
+        <div class="trending-card animate-on-scroll" data-delay="300">
+          <div class="trending-rank">#4</div>
+          <div class="trending-info">
+            <div class="trending-icon" style="background: linear-gradient(135deg, #007aff, #00c6ff);">
+              <span>AP</span>
+            </div>
+            <div>
+              <h3>Apple</h3>
+              <span class="trending-ticker">AAPL</span>
+            </div>
+          </div>
+          <div class="trending-price">$189.84</div>
+          <div class="trending-change up">+2.34%</div>
+          <div class="trending-volume">Vol: 52.3M</div>
+          <div class="trending-bar">
+            <div class="trending-bar-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+        <!-- Trending Card 5 -->
+        <div class="trending-card animate-on-scroll" data-delay="400">
+          <div class="trending-rank">#5</div>
+          <div class="trending-info">
+            <div class="trending-icon" style="background: linear-gradient(135deg, #0668e1, #00c6ff);">
+              <span>ME</span>
+            </div>
+            <div>
+              <h3>Meta</h3>
+              <span class="trending-ticker">META</span>
+            </div>
+          </div>
+          <div class="trending-price">$502.30</div>
+          <div class="trending-change down">-2.10%</div>
+          <div class="trending-volume">Vol: 22.9M</div>
+          <div class="trending-bar">
+            <div class="trending-bar-fill down" style="width: 65%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 4: STOCK CHARTS
+  ============================================ -->
+  <section class="section charts-section" id="charts">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <p class="section-tag">📈 PERFORMANCE</p>
+        <h2 class="section-title">Stock <span class="gradient-text">Charts</span></h2>
+        <p class="section-desc">Visualize performance in real-time. Analyze trends. Make informed decisions.</p>
+      </div>
+
+      <div class="charts-container animate-on-scroll">
+        <!-- Chart controls -->
+        <div class="chart-controls">
+          <div class="chart-tabs">
+            <button class="chart-tab active" data-stock="NVDA">NVDA</button>
+            <button class="chart-tab" data-stock="AAPL">AAPL</button>
+            <button class="chart-tab" data-stock="TSLA">TSLA</button>
+            <button class="chart-tab" data-stock="MSFT">MSFT</button>
+          </div>
+          <div class="chart-timeframes">
+            <button class="timeframe-btn active" data-tf="1D">1D</button>
+            <button class="timeframe-btn" data-tf="1W">1W</button>
+            <button class="timeframe-btn" data-tf="1M">1M</button>
+            <button class="timeframe-btn" data-tf="1Y">1Y</button>
+          </div>
+        </div>
+
+        <!-- Chart display area -->
+        <div class="chart-display">
+          <div class="chart-info">
+            <h3 class="chart-stock-name">NVIDIA Corp.</h3>
+            <span class="chart-stock-price">$875.28</span>
+            <span class="chart-stock-change up">+5.67% today</span>
+          </div>
+          <canvas id="stockChart" class="stock-chart-canvas"></canvas>
+          <!-- Chart overlay stats -->
+          <div class="chart-overlay-stats">
+            <div class="overlay-stat">
+              <span class="overlay-label">Open</span>
+              <span class="overlay-value">$828.40</span>
+            </div>
+            <div class="overlay-stat">
+              <span class="overlay-label">High</span>
+              <span class="overlay-value">$881.15</span>
+            </div>
+            <div class="overlay-stat">
+              <span class="overlay-label">Low</span>
+              <span class="overlay-value">$820.92</span>
+            </div>
+            <div class="overlay-stat">
+              <span class="overlay-label">Volume</span>
+              <span class="overlay-value">48.2M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 5: FEATURES
+  ============================================ -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <p class="section-tag">⚡ POWERHOUSE</p>
+        <h2 class="section-title">Built for <span class="gradient-text">Winners</span></h2>
+        <p class="section-desc">Everything you need to conquer the markets, all in one platform.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Real-time Data -->
+        <div class="feature-card animate-on-scroll" data-delay="0">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="20" stroke="url(#grad1)" stroke-width="2.5" stroke-dasharray="4 3" />
+                <path d="M14 28l6-8 5 5 9-13" stroke="url(#grad1)" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <circle cx="35" cy="12" r="3" fill="#00ffa3" />
+                <defs>
+                  <linearGradient id="grad1" x1="0" y1="0" x2="48" y2="48">
+                    <stop stop-color="#00ffa3" />
+                    <stop offset="1" stop-color="#00c6ff" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse"></div>
+          </div>
+          <h3 class="feature-title">Real-Time Data</h3>
+          <p class="feature-desc">Stream live market data with millisecond latency. Never miss a beat in the fast-moving
+            markets.</p>
+        </div>
+        <!-- Feature 2: Smart Analytics -->
+        <div class="feature-card animate-on-scroll" data-delay="150">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="22" width="8" height="18" rx="2" fill="url(#grad2)" opacity="0.7" />
+                <rect x="18" y="14" width="8" height="26" rx="2" fill="url(#grad2)" opacity="0.85" />
+                <rect x="30" y="8" width="8" height="32" rx="2" fill="url(#grad2)" />
+                <path d="M8 18l10-6 10 4 12-10" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="grad2" x1="0" y1="0" x2="48" y2="48">
+                    <stop stop-color="#a855f7" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse purple"></div>
+          </div>
+          <h3 class="feature-title">Smart Analytics</h3>
+          <p class="feature-desc">AI-powered pattern recognition and predictive analytics to identify winning
+            opportunities before the crowd.</p>
+        </div>
+        <!-- Feature 3: Fast Trading -->
+        <div class="feature-card animate-on-scroll" data-delay="300">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 6L10 28h12l-2 14L38 20H26l2-14z" fill="url(#grad3)" opacity="0.9" />
+                <defs>
+                  <linearGradient id="grad3" x1="10" y1="6" x2="38" y2="42">
+                    <stop stop-color="#fbbf24" />
+                    <stop offset="1" stop-color="#f97316" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse orange"></div>
+          </div>
+          <h3 class="feature-title">Lightning Execution</h3>
+          <p class="feature-desc">Execute trades in under 10ms. Our infrastructure is built for speed, giving you the
+            ultimate edge.</p>
+        </div>
+        <!-- Feature 4: Secure & Reliable -->
+        <div class="feature-card animate-on-scroll" data-delay="450">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 4L8 12v12c0 10 7 18 16 20 9-2 16-10 16-20V12L24 4z" stroke="url(#grad4)" stroke-width="2.5"
+                  fill="none" />
+                <path d="M18 24l4 4 8-8" stroke="#00ffa3" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="grad4" x1="8" y1="4" x2="40" y2="36">
+                    <stop stop-color="#00ffa3" />
+                    <stop offset="1" stop-color="#22d3ee" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse"></div>
+          </div>
+          <h3 class="feature-title">Bank-Grade Security</h3>
+          <p class="feature-desc">256-bit encryption and multi-factor authentication keep your assets and data
+            fortress-level secure.</p>
+        </div>
+        <!-- Feature 5: Portfolio Tracking -->
+        <div class="feature-card animate-on-scroll" data-delay="600">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="16" stroke="url(#grad5)" stroke-width="2.5" fill="none" />
+                <path d="M24 8a16 16 0 0 1 13.86 8L24 24V8z" fill="url(#grad5)" opacity="0.6" />
+                <path d="M24 8a16 16 0 0 1 13.86 8" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="grad5" x1="8" y1="8" x2="40" y2="40">
+                    <stop stop-color="#ec4899" />
+                    <stop offset="1" stop-color="#a855f7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse pink"></div>
+          </div>
+          <h3 class="feature-title">Portfolio Tracking</h3>
+          <p class="feature-desc">Monitor all your investments in one dashboard. Track P&L, allocation, and performance
+            effortlessly.</p>
+        </div>
+        <!-- Feature 6: Global Markets -->
+        <div class="feature-card animate-on-scroll" data-delay="750">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="18" stroke="url(#grad6)" stroke-width="2" />
+                <ellipse cx="24" cy="24" rx="10" ry="18" stroke="url(#grad6)" stroke-width="1.5" />
+                <line x1="6" y1="24" x2="42" y2="24" stroke="url(#grad6)" stroke-width="1.5" />
+                <line x1="6" y1="16" x2="42" y2="16" stroke="url(#grad6)" stroke-width="1" opacity="0.5" />
+                <line x1="6" y1="32" x2="42" y2="32" stroke="url(#grad6)" stroke-width="1" opacity="0.5" />
+                <defs>
+                  <linearGradient id="grad6" x1="6" y1="6" x2="42" y2="42">
+                    <stop stop-color="#22d3ee" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="feature-pulse cyan"></div>
+          </div>
+          <h3 class="feature-title">Global Markets</h3>
+          <p class="feature-desc">Access 150+ markets worldwide. Trade US, EU, and Asian markets from a single, powerful
+            platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 6: CALL TO ACTION
+  ============================================ -->
+  <section class="section cta-section" id="cta">
+    <div class="cta-bg-effects">
+      <div class="cta-glow cta-glow-1"></div>
+      <div class="cta-glow cta-glow-2"></div>
+      <div class="cta-grid-lines"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <p class="cta-tag">🚀 YOUR TIME IS NOW</p>
+        <h2 class="cta-title">Stop Watching.<br /><span class="gradient-text">Start Dominating.</span></h2>
+        <p class="cta-desc">
+          The market waits for no one. Join thousands of elite traders who are already crushing it with NexTrade. Zero
+          commissions. Zero excuses.
+        </p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-cta-primary" id="btnCreateAccount">
+            Create Free Account
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#" class="btn btn-cta-secondary" id="btnLearnMore">Learn Trading</a>
+        </div>
+        <div class="cta-trust">
+          <div class="cta-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <span>4.9/5 Rating</span>
+          </div>
+          <div class="cta-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#00ffa3">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="#00ffa3" fill="none" stroke-width="2" />
+              <circle cx="9" cy="7" r="4" stroke="#00ffa3" fill="none" stroke-width="2" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#00ffa3" fill="none"
+                stroke-width="2" />
+            </svg>
+            <span>500K+ Traders</span>
+          </div>
+          <div class="cta-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00ffa3" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>SEC Regulated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 7: AI CHATBOT
+  ============================================ -->
+  <section class="section chatbot-section" id="chatbot">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <p class="section-tag">🤖 AI ASSISTANT</p>
+        <h2 class="section-title">Got <span class="gradient-text">Questions?</span></h2>
+        <p class="section-desc">Chat with our AI-powered assistant for instant help with trading, market insights, and platform support.</p>
+      </div>
+
+      <div class="chatbot-wrapper animate-on-scroll">
+        <div class="chatbot-frame-container">
+          <iframe
+            src="https://www.chatbase.co/chatbot-iframe/D8RQmUenfEqIQQkZg24At"
+            width="100%"
+            style="height: 100%; min-height: 700px"
+            frameborder="0"
+            allow="microphone"
+            id="chatbaseIframe"
+            title="NexTrade AI Assistant"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SECTION 8: FOOTER
+  ============================================ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Footer brand -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">Nex<span class="logo-highlight">Trade</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            The next generation trading platform built for speed, intelligence, and domination.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 0 0-5.487 0 12.36 12.36 0 0 0-.617-1.23A.077.077 0 0 0 8.562 3c-1.714.29-3.354.8-4.885 1.491a.07.07 0 0 0-.032.027C.533 9.093-.32 13.555.099 17.961a.08.08 0 0 0 .031.055 20.03 20.03 0 0 0 5.993 2.98.078.078 0 0 0 .084-.026c.462-.62.874-1.275 1.226-1.963.021-.04.001-.088-.041-.104a13.201 13.201 0 0 1-1.872-.878.075.075 0 0 1-.008-.125c.126-.093.252-.19.372-.287a.075.075 0 0 1 .078-.01c3.927 1.764 8.18 1.764 12.061 0a.075.075 0 0 1 .079.009c.12.098.245.195.372.288a.075.075 0 0 1-.006.125c-.598.344-1.22.635-1.873.877a.075.075 0 0 0-.041.105c.36.687.772 1.341 1.225 1.962a.077.077 0 0 0 .084.028 19.963 19.963 0 0 0 6.002-2.981.076.076 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.06.06 0 0 0-.031-.028zM8.02 15.278c-1.182 0-2.157-1.069-2.157-2.38 0-1.312.956-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.956 2.38-2.157 2.38zm7.975 0c-1.183 0-2.157-1.069-2.157-2.38 0-1.312.955-2.38 2.157-2.38 1.21 0 2.176 1.077 2.157 2.38 0 1.312-.946 2.38-2.157 2.38z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Footer links -->
+        <div class="footer-links-group">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Trading</a></li>
+            <li><a href="#">Markets</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">API Access</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Status</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Get market insights and platform updates directly in your inbox.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email" class="newsletter-input" id="newsletterEmail" required />
+            <button type="submit" class="newsletter-btn" id="newsletterSubmit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NexTrade. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+  <!-- Chatbase Chatbot Widget -->
+  <script>
+    window.chatbaseConfig = {
+      chatbotId: "D8RQmUenfEqIQQkZg24At",
+    }
+  </script>
+  <script src="https://www.chatbase.co/embed.min.js" id="D8RQmUenfEqIQQkZg24At" defer>
+  </script>
+</body>
+
+</html>
